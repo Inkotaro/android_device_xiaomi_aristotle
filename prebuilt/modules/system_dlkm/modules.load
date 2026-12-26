@@ -1,6 +1,5 @@
 gzvm.ko
 kheaders.ko
-zsmalloc.ko
 netfs.ko
 libarc4.ko
 virtio_pci_modern_dev.ko
@@ -10,7 +9,6 @@ virtio_balloon.ko
 cctrng.ko
 virtio_console.ko
 virtio_blk.ko
-zram.ko
 open-dice.ko
 vcpu_stall_detector.ko
 macsec.ko
@@ -43,6 +41,7 @@ ftdi_sio.ko
 ptp.ko
 ptp_kvm.ko
 pwrseq-core.ko
+exynos-hvm.ko
 rust_binder.ko
 pps_core.ko
 hci_uart.ko
@@ -52,7 +51,6 @@ btqca.ko
 gnss.ko
 8021q.ko
 vmw_vsock_virtio_transport.ko
-tls.ko
 can.ko
 can-raw.ko
 can-bcm.ko

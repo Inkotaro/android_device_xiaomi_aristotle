@@ -445,6 +445,8 @@ PRODUCT_PACKAGES += \
 # Copy Files
 ifeq ($(ARISTOTLE_VENDOR_BASELINE),hos2)
 ARISTOTLE_FSTAB := $(LOCAL_PATH)/rootdir/fstab.mt6895
+else ifeq ($(ARISTOTLE_VENDOR_BASELINE),hos4)
+ARISTOTLE_FSTAB := $(LOCAL_PATH)/rootdir/fstab.mt6895.hos4
 else
 ARISTOTLE_FSTAB := $(LOCAL_PATH)/rootdir/fstab.mt6895.hos3
 endif
@@ -512,8 +514,16 @@ PRODUCT_PACKAGES += \
 # Tethering offload
 PRODUCT_PACKAGES += android.hardware.tetheroffload-V1-ndk
 
-# Fallback for CLOSE_RANGE_CLOEXEC on the stock kernel.
+# AIDL audio effects config (HyperOS 4 vendor)
+ifeq ($(ARISTOTLE_VENDOR_BASELINE),hos4)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/audio/audio_effects_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects_config.xml
+endif
+
+# Fallback for CLOSE_RANGE_CLOEXEC on the stock HOS2 5.10 kernel (unnecessary on HOS4 6.12).
+ifeq ($(ARISTOTLE_VENDOR_BASELINE),hos2)
 PRODUCT_PACKAGES += libnetd_close_range_compat
+endif
 
 # Suppress noisy MTK vendor logs
 include $(LOCAL_PATH)/vendor_logtag.mk

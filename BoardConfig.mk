@@ -5,8 +5,8 @@
 
 DEVICE_PATH := device/xiaomi/aristotle
 
-# Vendor firmware baseline: hos2 (default, bootable OS2.0.214.0.VMFMIXM), hos3, or hos4
-ARISTOTLE_VENDOR_BASELINE ?= hos2
+# Vendor firmware baseline: hos4 (default on hos4 branch, OS4.0.2.0.XMFEUXM), hos3, or hos2
+ARISTOTLE_VENDOR_BASELINE ?= hos4
 
 # Architecture & CPU
 TARGET_ARCH := arm64
@@ -161,6 +161,8 @@ BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX_LOCATION := 4
 # Recovery & Vendor Boot Packaging
 ifeq ($(ARISTOTLE_VENDOR_BASELINE),hos2)
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/fstab.mt6895
+else ifeq ($(ARISTOTLE_VENDOR_BASELINE),hos4)
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/fstab.mt6895.hos4
 else
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/fstab.mt6895.hos3
 endif
@@ -205,6 +207,16 @@ WIFI_FEATURE_HOSTAPD_11AX := true
 WIFI_FEATURE_SUPPLICANT_11AX := true
 
 # VINTF Manifests
+ifeq ($(ARISTOTLE_VENDOR_BASELINE),hos4)
+DEVICE_MANIFEST_FILE += \
+    $(DEVICE_PATH)/vintf/hos4/vendor/manifest.xml \
+    $(sort $(wildcard $(DEVICE_PATH)/vintf/hos4/vendor/manifest/*.xml)) \
+    $(DEVICE_PATH)/vintf/hos4/odm/manifest_dsds.xml \
+    $(sort $(wildcard $(DEVICE_PATH)/vintf/hos4/odm/manifest/*.xml))
+
+DEVICE_COMPATIBILITY_MATRIX_FILE += \
+    $(DEVICE_PATH)/vintf/hos4/vendor/compatibility_matrix.xml
+else
 DEVICE_MANIFEST_FILE += \
     $(DEVICE_PATH)/vintf/vendor/manifest.xml \
     $(DEVICE_PATH)/vintf/vendor/manifest/manifest_hwcomposer.xml \
@@ -223,6 +235,7 @@ DEVICE_MANIFEST_FILE += \
     $(DEVICE_PATH)/vintf/vendor/manifest/vendor.xiaomi.hardware.bgservice@1.0-service.xml \
     $(DEVICE_PATH)/vintf/vendor/manifest/vendor.dolby_3_8_5.hardware.dms.xml \
     $(DEVICE_PATH)/vintf/vendor/manifest/vendor.dolby_3_8_5.media.c2@1.0-service.xml
+endif
 
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     $(DEVICE_PATH)/framework_compatibility_matrix.xml \

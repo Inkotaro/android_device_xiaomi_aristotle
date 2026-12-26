@@ -41,15 +41,15 @@ PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_BRAND := Xiaomi
 PRODUCT_MODEL := 2306EPN60G
 
-PRODUCT_SYSTEM_NAME := aristotle_global
+PRODUCT_SYSTEM_NAME := aristotle_eea
 PRODUCT_SYSTEM_DEVICE := aristotle
 
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="aristotle_global-user 15 AP3A.240905.015.A2 OS2.0.214.0.VMFMIXM release-keys" \
-    BuildFingerprint=Xiaomi/aristotle_global/aristotle:15/AP3A.240905.015.A2/OS2.0.214.0.VMFMIXM:user/release-keys \
+    BuildDesc="aristotle_eea-user 16 BP2A.250605.031.A3 OS4.0.2.0.XMFEUXM release-keys" \
+    BuildFingerprint=Xiaomi/aristotle_eea/aristotle:16/BP2A.250605.031.A3/OS4.0.2.0.XMFEUXM:user/release-keys \
     DeviceName=aristotle \
-    DeviceProduct=aristotle_global \
+    DeviceProduct=aristotle_eea \
     SystemDevice=aristotle \
-    SystemName=aristotle_global
+    SystemName=aristotle_eea

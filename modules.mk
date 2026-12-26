@@ -3,11 +3,11 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# HyperOS 2 (OS2.0.214.0.VMFMIXM) stock kernel 5.10.236 modules
+# HyperOS 4 (OS4.0.2.0.XMFEUXM) stock kernel 6.12.69-android16-6 modules
 
 ARISTOTLE_MODULES_PATH := device/xiaomi/aristotle/prebuilt/modules
 
-# Complete bit-exact platform module set extracted from the Aristotle HOS2
+# Complete bit-exact platform module set extracted from the Aristotle HOS4
 # vendor_boot ramdisk. Keep this separate from vendor_dlkm: these modules are
 # needed before vendor_dlkm is mounted and by recovery.
 ARISTOTLE_VENDOR_RAMDISK_MODULES_PATH := $(ARISTOTLE_MODULES_PATH)/vendor_ramdisk
@@ -26,8 +26,10 @@ BOARD_VENDOR_KERNEL_MODULES_LOAD := \
     $(strip $(shell cat $(ARISTOTLE_MODULES_PATH)/vendor_dlkm/modules.load 2>/dev/null))
 BOARD_DO_NOT_STRIP_VENDOR_MODULES := true
 
-BOARD_SYSTEM_KERNEL_MODULES :=
-BOARD_SYSTEM_KERNEL_MODULES_LOAD :=
+BOARD_SYSTEM_KERNEL_MODULES := \
+    $(wildcard $(ARISTOTLE_MODULES_PATH)/system_dlkm/*.ko)
+BOARD_SYSTEM_KERNEL_MODULES_LOAD := \
+    $(strip $(shell cat $(ARISTOTLE_MODULES_PATH)/system_dlkm/modules.load 2>/dev/null))
 BOARD_DO_NOT_STRIP_SYSTEM_MODULES := true
 
 BOARD_ODM_KERNEL_MODULES :=
