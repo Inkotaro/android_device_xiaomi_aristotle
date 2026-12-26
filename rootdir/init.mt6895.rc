@@ -97,6 +97,9 @@ on post-fs-data
     chown media media /sys/devices/platform/soc/soc:interconnect/mmqos_hrt/camera_max_bw
     chmod 0660 /sys/devices/platform/soc/soc:interconnect/mmqos_hrt/camera_max_bw
 
+    # HOS4 camerahalserver power-budget node
+    chmod 0666 /proc/ppb/ppb_camera_power
+
     # Camera calibration & runtime directories
     mkdir /data/vendor/camera 0771 root system
     mkdir /data/vendor/camera/offlinelog 0777 cameraserver audio

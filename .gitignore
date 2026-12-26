@@ -2,3 +2,9 @@ graphify-out/
 *.swp
 *~
 .DS_Store
+
+# Never commit private camera signing keys or passwords
+leica-signing/
+*.p12
+*.jks
+*.keystore

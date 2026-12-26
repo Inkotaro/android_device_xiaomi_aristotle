@@ -528,8 +528,11 @@ endif
 # Suppress noisy MTK vendor logs
 include $(LOCAL_PATH)/vendor_logtag.mk
 
-# Dolby Atmos (Lunaris AOSP)
+# Dolby Atmos: HOS4 uses stock Xiaomi AIDL Dolby (vendor.dolby.dms.service + audio_effects_config.xml).
+# Only inherit external Lunaris Dolby on legacy HOS2 builds.
+ifeq ($(ARISTOTLE_VENDOR_BASELINE),hos2)
 $(call inherit-product-if-exists, vendor/lunaris/dolby/dolby.mk)
+endif
 
 # VINTF Kernel Check: Aristotle uses 5.10 GKI kernel with android12-9 uname.
 # Skip OTA kernel requirements check to prevent incompatibility with Android 17 matrices.

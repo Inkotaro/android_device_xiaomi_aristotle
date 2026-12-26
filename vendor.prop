@@ -10,7 +10,7 @@ ro.hardware.vulkan=mali
 ro.hardware.hwcomposer=mtk_common
 ro.hardware.gralloc=common
 ro.sf.lcd_density=480
-ro.vendor.composer_version=2.3
+ro.vendor.composer_version=3.4
 ro.vendor.displayfeature.dump=false
 ro.vendor.touchfeature.type=243
 persist.vendor.EnableP3ColorSpace=1
@@ -24,8 +24,8 @@ ro.vendor.mtk.gpu.service=1
 # SurfaceFlinger Core & Vsync Phase Durations (144Hz Optimized)
 # -----------------------------------------------------------------------------
 ro.vendor.mtk_ovl_bringup=0
-# Use the ROM's vendor-camera stream handling for the bundled Xiaomi camera.
-persist.vendor.camera.privapp.list=com.android.camera
+# Allow Xiaomi Leica, AOSP Aperture, and GCam ports to access private/aux/tuning camera streams.
+persist.vendor.camera.privapp.list=com.android.camera,org.lineageos.aperture,com.google.android.GoogleCamera
 # This ROM maps configured values >= 3 to an effective limit of 6.
 ro.surface_flinger.max_frame_buffer_acquired_buffers=4
 ro.surface_flinger.enable_frame_rate_override=false
@@ -347,6 +347,11 @@ persist.vendor.camera3.pipeline.bufnum.min.low_ram.rrzo=5
 persist.vendor.camera3.pipeline.bufnum.min.low_ram.rsso=5
 vendor.camera.mdp.cz.enable=1
 vendor.camera.mdp.dre.enable=1
+ro.camerax.extensions.enabled=true
+persist.sys.miui.camera.version=mtk
+ro.camera.disableHeicUltraHDR=true
+vendor.mfll.release.time=500
+ro.vendor.camera.enableLazyHal=false
 
 # -----------------------------------------------------------------------------
 # Telephony, RIL & IMS
@@ -415,6 +420,9 @@ persist.vendor.radio.fd.r8.counter=150
 # -----------------------------------------------------------------------------
 ro.vendor.wifi.sap.interface=ap0
 ro.vendor.wifi.sap.concurrent.iface=ap1
+ro.hardware.wlan.vendor=mediatek
+ro.hardware.wlan.chip=mt663x
+ro.hardware.wlan.dbs=1
 persist.vendor.wifienhancelog=0
 ro.vendor.wlan.chrdev=wmt_chrdev_wifi_connac2
 ro.vendor.wlan.gen=gen4m_6895
