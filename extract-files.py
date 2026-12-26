@@ -85,10 +85,16 @@ blob_fixups: blob_fixups_user_type = {
         "vendor/etc/init/mi_ric.rc",
         "vendor/etc/init/vendor.xiaomi.hw.touchfeature@1.0-service.rc",
     ): blob_fixup().regex_replace(".*seclabel.*\n", ""),
-    # Match playback.sh: drive top speaker (aw_dev_0) with Music profile in stereo speaker output.
-    "vendor/etc/audio_device.xml": blob_fixup().regex_replace(
-        r'(<path name="SPK_OUT_DEVICE_CTRL_PRE_PMU" value="turnon">\s*<kctl name="aw_dev_0_prof" value=")Receiver(" />)',
+    # Match official HOS4 audio_device.xml: use Music profile for aw_dev_0 everywhere
+    # except RCV_OUT_DEVICE_CTRL_PRE_PMU turnon (earpiece/receiver voice call path).
+    "vendor/etc/audio_device.xml": blob_fixup()
+    .regex_replace(
+        r'(<kctl name="aw_dev_0_prof" value=")Receiver(" />)',
         r"\1Music\2",
+    )
+    .regex_replace(
+        r'(<path name="RCV_OUT_DEVICE_CTRL_PRE_PMU" value="turnon">\s*<kctl name="aw_dev_0_prof" value=")Music(" />)',
+        r"\1Receiver\2",
     ),
     "system_ext/lib64/libcamera_ispinterface_jni.xiaomi.so": blob_fixup()
     .add_needed("libcamera_ispinterface_shim.so"),
