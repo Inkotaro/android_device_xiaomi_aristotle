@@ -1,11 +1,6 @@
-import /vendor/etc/init/hw/init.mtkgki.rc
-import /vendor/etc/init/hw/init.batterysecret.rc
 import /vendor/etc/init/hw/init.charge_logger.rc
 import /vendor/etc/init/hw/init.check_factory_err.rc
-# MTK project .rc configure
-
-#mi thermald init
-import /vendor/etc/init/hw/init.mi_thermald.rc
+# MTK project .rc configure (init.mtkgki.rc, init.batterysecret.rc, init.mi_thermald.rc imported by init.mt6895.rc)
 on init
     mkdir /mnt/media_rw/usbotg 0700 media_rw media_rw
     mkdir /storage/usbotg 0700 root root
@@ -191,9 +186,6 @@ on property:sys.boot_completed=1
     write /proc/sys/vm/extra_free_kbytes 30375
     write /proc/sys/vm/watermark_scale_factor 60
 
-    # Set thermal mode to mgame
-    write /sys/class/thermal/thermal_message/sconfig 19
-
 # midualbokeh
     copy /vendor/etc/camera/mialgo_capture_mdbokeh_54329dee8f160f288c574caaf67bbe3f.cache /data/vendor/camera/mialgo_capture_mdbokeh_54329dee8f160f288c574caaf67bbe3f.cache
     chown cameraserver audio  /data/vendor/camera/mialgo_capture_mdbokeh_54329dee8f160f288c574caaf67bbe3f.cache
@@ -211,7 +203,7 @@ on property:sys.boot_completed=1
     chown cameraserver audio  /data/vendor/camera/mage_mtk_capture_mdbokeh_mono_mvpu.bin
     chmod 0666 /data/vendor/camera/mage_mtk_capture_mdbokeh_mono_mvpu.bin
     copy /vendor/etc/camera/mage_mtk_capture_mdbokeh_portrait_mvpu.bin /data/vendor/camera/mage_mtk_capture_mdbokeh_portrait_mvpu.bin
-    chown cameraserver audio  /data/vendor/mage_mtk_capture_mdbokeh_portrait_mvpu.bin
+    chown cameraserver audio  /data/vendor/camera/mage_mtk_capture_mdbokeh_portrait_mvpu.bin
     chmod 0666 /data/vendor/camera/mage_mtk_capture_mdbokeh_portrait_mvpu.bin
     copy /vendor/etc/camera/mage_mtk_capture_mdbokeh_soft_mvpu.bin /data/vendor/camera/mage_mtk_capture_mdbokeh_soft_mvpu.bin
     chown cameraserver audio  /data/vendor/camera/mage_mtk_capture_mdbokeh_soft_mvpu.bin

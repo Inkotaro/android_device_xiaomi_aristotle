@@ -30,7 +30,7 @@ sdk = top / "prebuilts/sdk/tools/linux/bin"
 def run(*command):
     subprocess.run([str(x) for x in command], check=True)
 
-work_dir = Path("/home/zmafnan/Project/.work-hos2") if Path("/home/zmafnan/Project/.work-hos2").is_dir() else None
+work_dir = None
 with tempfile.TemporaryDirectory(prefix="aristotle-camera-", dir=work_dir) as tmp:
     work = Path(tmp)
     with zipfile.ZipFile(args.stock) as apk:
