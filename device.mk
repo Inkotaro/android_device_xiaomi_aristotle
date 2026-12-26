@@ -104,6 +104,7 @@ PRODUCT_PACKAGES += \
     libaudioclient_shim
 
 # Stock HOS2 KeyMint ABI required by the Android 31 MiTEE service
+ifeq ($(ARISTOTLE_VENDOR_BASELINE),hos2)
 PRODUCT_PACKAGES += \
     android.hardware.keymaster@3.0-v31 \
     android.hardware.keymaster@4.0-v31 \
@@ -118,6 +119,7 @@ PRODUCT_PACKAGES += \
     libkeymint-v31 \
     libpuresoftkeymasterdevice-v31 \
     libsoft_attestation_cert-v31
+endif
 
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_system=true \
@@ -154,7 +156,6 @@ PRODUCT_PACKAGES += \
     android.hardware.soundtrigger@2.3.vendor \
     android.hardware.bluetooth.audio@2.1.vendor \
     android.hidl.safe_union@1.0.vendor \
-    audio.primary.default \
     audio.bluetooth.default \
     audio.r_submix.default \
     libaudiofoundation.vendor \
@@ -221,10 +222,12 @@ PRODUCT_PACKAGES += \
     libcamera_metadata.vendor
 
 # HOS2 sensor conversion and legacy Thread/String16 consumers
+ifeq ($(ARISTOTLE_VENDOR_BASELINE),hos2)
 PRODUCT_PACKAGES += \
     android.hardware.sensors@1.0-convert-shared.vendor \
     libutils-v32 \
     libprocessgroup_shim
+endif
 
 # Wi-Fi
 $(call soong_config_set_bool,mediatek_wifi_hal,use_pre_u_qpr2_struct,true)
@@ -440,14 +443,20 @@ PRODUCT_PACKAGES += \
     WifiResOverlayMT6895
 
 # Copy Files
+ifeq ($(ARISTOTLE_VENDOR_BASELINE),hos2)
+ARISTOTLE_FSTAB := $(LOCAL_PATH)/rootdir/fstab.mt6895
+else
+ARISTOTLE_FSTAB := $(LOCAL_PATH)/rootdir/fstab.mt6895.hos3
+endif
+
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/recovery/root/init.recovery.mt6895.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6895.rc \
     $(LOCAL_PATH)/recovery/root/init.recovery.mt6895.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.aristotle.rc \
     $(LOCAL_PATH)/recovery/root/init.recovery.mt6895.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.k6895v1_64.rc \
     $(LOCAL_PATH)/recovery/root/init.recovery.mt6895.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.usb.rc \
-    $(LOCAL_PATH)/rootdir/fstab.mt6895:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.mt6895 \
-    $(LOCAL_PATH)/rootdir/fstab.mt6895:$(TARGET_COPY_OUT_RECOVERY)/root/first_stage_ramdisk/fstab.mt6895 \
-    $(LOCAL_PATH)/rootdir/fstab.mt6895:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.mt6895 \
+    $(ARISTOTLE_FSTAB):$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.mt6895 \
+    $(ARISTOTLE_FSTAB):$(TARGET_COPY_OUT_RECOVERY)/root/first_stage_ramdisk/fstab.mt6895 \
+    $(ARISTOTLE_FSTAB):$(TARGET_COPY_OUT_VENDOR)/etc/fstab.mt6895 \
     $(LOCAL_PATH)/rootdir/init.mt6895.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.mt6895.rc \
     $(LOCAL_PATH)/rootdir/init.mtkgki.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.mtkgki.rc \
     $(LOCAL_PATH)/rootdir/init.batterysecret.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.batterysecret.rc \

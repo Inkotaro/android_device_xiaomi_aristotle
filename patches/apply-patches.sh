@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-FileCopyrightText: 2026 Zikri Afnan <zmafnan@aristotle>
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 #
 # apply-patches.sh — Apply device-tree patches to upstream source trees.
