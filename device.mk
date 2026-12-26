@@ -184,8 +184,11 @@ PRODUCT_COPY_FILES += \
 
 # MediaTek C2 Stagefright Foundation stock library for MTK vdec ABI compatibility
 PRODUCT_COPY_FILES += \
-    vendor/xiaomi/aristotle/proprietary/vendor/lib64/libstagefright_foundation.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libstagefright_foundation_stock.so \
+    vendor/xiaomi/aristotle/proprietary/vendor/lib64/libstagefright_foundation.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libstagefright_foundation_stock.so
+ifneq ($(ARISTOTLE_VENDOR_BASELINE),hos4)
+PRODUCT_COPY_FILES += \
     vendor/xiaomi/aristotle/proprietary/vendor/lib/libstagefright_foundation.so:$(TARGET_COPY_OUT_VENDOR)/lib/libstagefright_foundation_stock.so
+endif
 
 # Camera
 PRODUCT_PACKAGES += AristotleMiuiCamera
@@ -473,7 +476,6 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/init.fingerprint.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.fingerprint.rc \
     $(LOCAL_PATH)/rootdir/ueventd.mt6895.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc \
     $(LOCAL_PATH)/rootdir/init.mt6895.power.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.mt6895.power.rc \
-    vendor/xiaomi/aristotle/proprietary/vendor/libnfc-nxp_RF.conf:$(TARGET_COPY_OUT_VENDOR)/libnfc-nxp_RF.conf \
     $(LOCAL_PATH)/configs/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json \
     $(LOCAL_PATH)/configs/thermal_info_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/thermal_info_config.json \
     $(LOCAL_PATH)/configs/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
@@ -518,6 +520,9 @@ PRODUCT_PACKAGES += android.hardware.tetheroffload-V1-ndk
 ifeq ($(ARISTOTLE_VENDOR_BASELINE),hos4)
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio/audio_effects_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects_config.xml
+else
+PRODUCT_COPY_FILES += \
+    vendor/xiaomi/aristotle/proprietary/vendor/libnfc-nxp_RF.conf:$(TARGET_COPY_OUT_VENDOR)/libnfc-nxp_RF.conf
 endif
 
 # Fallback for CLOSE_RANGE_CLOEXEC on the stock HOS2 5.10 kernel (unnecessary on HOS4 6.12).
